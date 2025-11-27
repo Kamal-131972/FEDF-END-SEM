@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation using JavaScript DOM</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input { display: block; margin: 10px 0; padding: 8px; width: 250px; }
+        .error { color: red; font-size: 14px; }
+        .success { color: green; font-size: 16px; font-weight: bold; }
+        .valid { border: 2px solid green; }
+        .invalid { border: 2px solid red; }
+    </style>
+</head>
+
+<body>
+    <h2>Registration Form</h2>
+    
+    <form id="regForm">
+        <input type="text" id="fullname" placeholder="Full Name">
+        <span id="nameError" class="error"></span>
+
+        <input type="email" id="email" placeholder="Email">
+        <span id="emailError" class="error"></span>
+
+        <input type="text" id="phone" placeholder="Phone Number">
+        <span id="phoneError" class="error"></span>
+
+        <input type="password" id="password" placeholder="Password">
+        <span id="passError" class="error"></span>
+
+        <input type="password" id="confirm" placeholder="Confirm Password">
+        <span id="confirmError" class="error"></span>
+
+        <button type="submit">Register</button>
+
+        <div id="successMsg" class="success"></div>
+    </form>
+
+    <script>
+        const form = document.getElementById('regForm');
+
+        form.addEventListener('submit', function(e){
+            e.preventDefault();
+            let valid = true;
+
+            // full name
+            let name = document.getElementById('fullname');
+            if(name.value.trim() === ""){
+                name.classList.add("invalid");
+                document.getElementById('nameError').innerText = "Name required!";
+                valid = false;
+            } else {
+                name.classList.add("valid");
+                document.getElementById('nameError').innerText = "";
+            }
+
+            // email
+            let email = document.getElementById('email');
+            let emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if(!emailReg.test(email.value)){
+                email.classList.add("invalid");
+                document.getElementById('emailError').innerText = "Invalid email!";
+                valid = false;
+            } else {
+                email.classList.add("valid");
+                document.getElementById('emailError').innerText = "";
+            }
+
+            // phone number
+            let phone = document.getElementById('phone');
+            let phoneReg = /^[0-9]{10}$/;
+            if(!phoneReg.test(phone.value)){
+                phone.classList.add("invalid");
+                document.getElementById('phoneError').innerText = "Phone must be 10 digits!";
+                valid = false;
+            } else {
+                phone.classList.add("valid");
+                document.getElementById('phoneError').innerText = "";
+            }
+
+            // password
+            let pass = document.getElementById('password');
+            let passReg = /^(?=.*[A-Z])(?=.*\d)(?=.*[@#$%^&+=]).{6,}$/;
+            if(!passReg.test(pass.value)){
+                pass.classList.add("invalid");
+                document.getElementById('passError').innerText =
+                "Password must contain 6+ chars, uppercase, number, symbol.";
+                valid = false;
+            } else {
+                pass.classList.add("valid");
+                document.getElementById('passError').innerText = "";
+            }
+
+            // confirm password
+            let confirm = document.getElementById('confirm');
+            if(pass.value !== confirm.value){
+                confirm.classList.add("invalid");
+                document.getElementById('confirmError').innerText = "Passwords do not match!";
+                valid = false;
+            } else {
+                confirm.classList.add("valid");
+                document.getElementById('confirmError').innerText = "";
+            }
+
+            // final success
+            if(valid){
+                document.getElementById('successMsg').innerText = "Registration Successful!";
+            }
+        });
+    </script>
+</body>
+</html>
